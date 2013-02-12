@@ -1,4 +1,6 @@
-Welcome to the php-opencloud wiki!
+Note that the **php-opencloud** wiki has information aimed at developers who are actually working
+on the SDK, as opposed to developers who are using the SDK. Documentation for users is contained
+under the `docs/` directory. 
 
 * [Release Methodology](https://github.com/rackspace/php-opencloud/wiki/Release-methodology)
   How I'm developing and tagging code for releases
