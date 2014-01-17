@@ -4,4 +4,4 @@ This SDK runs on [Guzzle](http://docs.guzzlephp.org/en/latest/), so it's best to
 
 - A **service** object (an instance of [ServiceInterface](https://github.com/rackspace/php-opencloud/blob/master/lib/OpenCloud/Common/Service/ServiceInterface.php)) is created by a client and handles the necessary logic for that Rackspace/OpenStack service.
 
-- A **resource model** object (often an instance of [PersistenObject](https://github.com/rackspace/php-opencloud/blob/master/lib/OpenCloud/Common/PersistentObject.php), but not necessarily) is created by a service, and encapsulates the logic for a ReST resource.
+- A **resource model** object (often an instance of [PersistentObject](https://github.com/rackspace/php-opencloud/blob/master/lib/OpenCloud/Common/PersistentObject.php), but not necessarily) is created by a service, and encapsulates the logic for a ReST resource.
