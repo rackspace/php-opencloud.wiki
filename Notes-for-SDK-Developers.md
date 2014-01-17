@@ -1,19 +1,7 @@
-Notes for Developers
-====================
+This SDK runs on [Guzzle](http://docs.guzzlephp.org/en/latest/), so it's best to review that codebase -- including any related concepts like cURLMulti and HTTP clients -- before making any major contributions.
 
-1. Most objects are a subclass of `PersistentObject`. Before you add new code
-   to handle a specific object, think about whether or not that code can be
-   made reusable for other objects. If so, it should probably go in the
-   `PersistentObject` class.
-2. Most objects are associated with a Service. The Service can be considered
-   the object's parent. `PersistentObject` provides two methods: `Service()`
-   and `Parent()`. These are synonyms by default. In some cases, however, 
-   the parent of an object is not a service, but another object type. For
-   example, the parent of `VolumeAttachment` is a `Server`, not a service. 
-   In these cases, the `__construct()` method of the child class should
-   save the parent object and override the `Parent()` method to return it
-   as opposed to the `Service()`. To continue with the `VolumeAttachment`
-   example, using the `Service()` to construct a URL results in an incorrect
-   Url.
-3. If you submit a code change, you should also submit unit tests. Unit tests
-   use the PHPUnit test framework and are stored under the `tests/` directory.
+A client object issues and receives HTTP connections to the API.
+
+A service object is created by a client and handles the necessary logic for that Rackspace/OpenStack service.
+
+A resource model object is created by a service, and encapsulates the logic for a ReST resource.
