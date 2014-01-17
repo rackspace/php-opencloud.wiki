@@ -6,39 +6,30 @@ directory.
 
 ## Build the docs
 
-This requires PHPDocumentor to be installed; see http://phpdoc.org
-
-	phpdoc -d lib --extensions="inc" -t docs
-
-I've provided a script to remove the old ones, regenerate them, and add
-them back to Github:
-
-    scripts/regen-docs.sh
+```bash
+sh ./docs/generate.sh
+```
 
 ## Run the unit tests
 
 This requires PHPUnit to be installed; see http://phpunit.de
 
-	phpunit tests/
+phpunit
 
-## Run the smoketest
+## Run the integration tests
 
-This will create and delete objects in your account, and you may be charged
-for them.
+We have developed a suite of integration tests to allow you to do a full run-through before releasing code. You execute these through a bespoke CLI tool which provides full granularity: so you can run the full suite or individual tests.
 
-    php smoketest.php
+```bash
+php ./tests/OpenCloud/Smoke/Runner.php
+```
 
-## Run a sample script
+The is the main script and will run everything if you do not provide additional flags. These CLI options are available to you:
 
-Be careful: these can create and delete objects in your account that may result
-in charges.
-
-List flavors and images:
-
-    php samples/compute/flavors.php
-
-Filter objects by prefix:
-
-    php samples/objectstore/filter.php
-
-Browse the `samples/` directory for other examples.
+Short option|Long option|Description
+---|---|---
+`-I`|`--include`|Explicitly includes a particular test unit. So if you want to run only Swift tests, you'd use `-Iobjectstore`. For multiple, you delimit by comma: `-Iobjectstore,compute`. This will also work `-Icompute -Iobjectstore`.
+`-E`|`--exclude`|Explicitly excludes a particular test unit. Format is identical to `-I`.
+`-A`|`--all`|View all possible test units
+`-D`|`--debug`|Enable logging so that every HTTP transaction over the wire is outputted.
+`-H`|`--help`|Help screen
