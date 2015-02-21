@@ -11,11 +11,12 @@ sh ./docs/generate.sh
 ```
 If you have installed composer globally you will need to modify generate.sh as follows:
 
+```
 if [ ! -f $BIN_FILE ]; then
     # rm composer.lock
     composer require apigen/apigen:dev-master --dev
 fi
-
+```
 
 ## Run the unit tests
 
